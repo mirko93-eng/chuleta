@@ -1,8 +1,8 @@
 {
-  "name": "mirko-ia",
-  "description": "Plugins de Mirko Patrizi (@mirko.ia) para sacarle más partido a Claude Code",
+  "name": "aprende-con-mirketto",
+  "description": "Plugins de Mirko Patrizi (Aprende con Mirketto) para sacarle más partido a Claude Code",
   "owner": {
-    "name": "Mirko Patrizi (@mirko.ia)"
+    "name": "Mirko Patrizi (Aprende con Mirketto)"
   },
   "plugins": [
     {

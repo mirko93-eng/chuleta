@@ -2,9 +2,9 @@
 
 **Claude deja de releer tu proyecto entero. Lee solo el trozo que necesita y gastas menos tokens.**
 
-Hecho por **Mirko Patrizi** · Instagram [@mirko.ia](https://instagram.com/mirko.ia) · GitHub [@mirko93-eng](https://github.com/mirko93-eng)
+Hecho por **Mirko Patrizi** · **Aprende con Mirketto** · GitHub [@mirko93-eng](https://github.com/mirko93-eng)
 
-> Este plugin está escrito desde cero por Mirko Patrizi. No tiene relación con [soyenriquerocha/token-architect](https://github.com/soyenriquerocha/token-architect), de Enrique Rocha, que es otro proyecto con el mismo nombre. El de Mirko se instala como `token-architect@mirko-ia`.
+> Este plugin está escrito desde cero por Mirko Patrizi. No tiene relación con [soyenriquerocha/token-architect](https://github.com/soyenriquerocha/token-architect), de Enrique Rocha, que es otro proyecto con el mismo nombre. El de Mirko se instala como `token-architect@aprende-con-mirketto`.
 
 ---
 
@@ -50,7 +50,7 @@ node --version
 
 ✅ Sale `v18` o un número mayor: sigue. ❌ Sale un error: instala Node, cierra la terminal y ábrela otra vez.
 
-### 1️⃣ Añade la tienda de Mirko
+### 1️⃣ Añade la tienda de Aprende con Mirketto
 
 En la terminal:
 
@@ -61,7 +61,7 @@ claude plugin marketplace add mirko93-eng/token-architect
 ### 2️⃣ Instala Token Architect
 
 ```
-claude plugin install token-architect@mirko-ia
+claude plugin install token-architect@aprende-con-mirketto
 ```
 
 ### 3️⃣ Ábrelo en tu proyecto
@@ -106,7 +106,7 @@ Después de trabajar un rato, escribe `/token-architect:ahorro` y verás algo as
 ## Quitarlo
 
 ```
-claude plugin uninstall token-architect@mirko-ia
+claude plugin uninstall token-architect@aprende-con-mirketto
 ```
 
 ## Para quien quiera tocar el código

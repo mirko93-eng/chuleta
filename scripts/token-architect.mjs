@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Token Architect · Mirko Patrizi (@mirko.ia) · MIT
+// Token Architect · Mirko Patrizi (Aprende con Mirketto) · MIT
 // Uso: token-architect.mjs inicio | leer  (los llama Claude Code)
 //      token-architect.mjs ahorro [carpeta de datos] | donde <palabra>  (los llamas tú)
 import { readFileSync, readdirSync, statSync, mkdirSync, appendFileSync, existsSync, rmSync, realpathSync } from 'node:fs';
