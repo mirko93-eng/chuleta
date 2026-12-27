@@ -22,10 +22,10 @@ Abre un archivo de                   Va a abrir el archivo grande
       │                              Token Architect le da el índice:
       │                              "el cobro está en 664-715"
       ▼                                    ▼
-18.632 tokens                        Lee 52 líneas: 886 tokens
+18.632 tokens                        Lee 52 líneas: 888 tokens
 ```
 
-Los números salen de una prueba con un archivo real de un proyecto público ([saleor](https://github.com/saleor/saleor), `saleor/order/actions.py`): 502 tokens del índice y 384 del trozo. El mapa inicial de ese proyecto (4.744 archivos) costó 446 tokens más, una vez por sesión. Son cifras aproximadas: 1 token por cada 4 caracteres. En la prueba, las lecturas estaban fijadas de antemano: en tu día a día, el ahorro depende de tu proyecto y de lo que pidas.
+Los números salen de una prueba con un archivo real de un proyecto público ([saleor](https://github.com/saleor/saleor), `saleor/order/actions.py`): 504 tokens del índice y 384 del trozo. El mapa inicial de ese proyecto (4.744 archivos) costó 448 tokens más, una vez por sesión. Son cifras aproximadas: 1 token por cada 4 caracteres. En la prueba, las lecturas estaban fijadas de antemano: en tu día a día, el ahorro depende de tu proyecto y de lo que pidas.
 
 | Pieza | Cuándo actúa | Qué hace |
 | :- | :- | :- |
