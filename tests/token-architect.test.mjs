@@ -6,10 +6,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const S = fileURLToPath(new URL('../scripts/chuleta.mjs', import.meta.url));
+const S = fileURLToPath(new URL('../scripts/token-architect.mjs', import.meta.url));
 
 function prepara() {
-  const raiz = mkdtempSync(join(tmpdir(), 'chuleta con espacio '));
+  const raiz = mkdtempSync(join(tmpdir(), 'token-architect con espacio '));
   const datos = mkdtempSync(join(tmpdir(), 'datos-'));
   mkdirSync(join(raiz, 'src'));
   for (const n of ['a', 'b', 'c', 'd']) writeFileSync(join(raiz, `${n}.txt`), 'hola\n');

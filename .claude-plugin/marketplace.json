@@ -6,7 +6,7 @@
   },
   "plugins": [
     {
-      "name": "chuleta",
+      "name": "token-architect",
       "source": "./",
       "description": "Claude deja de releer tu proyecto entero y gasta menos tokens"
     }

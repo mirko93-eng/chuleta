@@ -7,7 +7,7 @@
           {
             "type": "command",
             "command": "node",
-            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/chuleta.mjs", "inicio"],
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/token-architect.mjs", "inicio"],
             "timeout": 20
           }
         ]
@@ -20,7 +20,7 @@
           {
             "type": "command",
             "command": "node",
-            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/chuleta.mjs", "leer"],
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/token-architect.mjs", "leer"],
             "timeout": 10
           }
         ]

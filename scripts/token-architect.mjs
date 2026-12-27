@@ -1,20 +1,20 @@
 #!/usr/bin/env node
-// Chuleta · Mirko Patrizi (@mirko.ia) · MIT
-// Uso: chuleta.mjs inicio | leer  (los llama Claude Code)
-//      chuleta.mjs ahorro [carpeta de datos] | donde <palabra>  (los llamas tú)
+// Token Architect · Mirko Patrizi (@mirko.ia) · MIT
+// Uso: token-architect.mjs inicio | leer  (los llama Claude Code)
+//      token-architect.mjs ahorro [carpeta de datos] | donde <palabra>  (los llamas tú)
 import { readFileSync, readdirSync, statSync, mkdirSync, appendFileSync, existsSync, rmSync, realpathSync } from 'node:fs';
 import { join, relative, resolve, isAbsolute, extname, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { indice, resume, tokens } from './indice.mjs';
 
-const UMBRAL = Number(process.env.CHULETA_UMBRAL) || 4000; // tokens a partir de los que un archivo es "grande"
+const UMBRAL = Number(process.env.TOKEN_ARCHITECT_UMBRAL) || 4000; // tokens a partir de los que un archivo es "grande"
 const TOPE_READ = 25000; // Read nunca devuelve más que esto de una vez
 const TOPE_MAPA = 4000; // caracteres del mapa (unos 1.000 tokens)
 const MAX_ARCHIVOS = 20000;
 const MAX_CONTAR = 3000; // a partir de aquí no se cuentan líneas, para no frenar el arranque
-// En los hooks la carpeta de datos llega por el entorno; en /chuleta:ahorro, como argumento.
-const DATOS = process.env.CLAUDE_PLUGIN_DATA || (process.argv[2] === 'ahorro' && process.argv[3]) || join(homedir(), '.claude', 'chuleta');
+// En los hooks la carpeta de datos llega por el entorno; en /token-architect:ahorro, como argumento.
+const DATOS = process.env.CLAUDE_PLUGIN_DATA || (process.argv[2] === 'ahorro' && process.argv[3]) || join(homedir(), '.claude', 'token-architect');
 
 const NO_CARPETAS = new Set(['node_modules', '.git', 'dist', 'build', 'out', '.next', '.nuxt', '.venv', 'venv', '__pycache__', 'vendor', 'target', 'coverage', '.cache', '.idea', '.vscode']);
 const NO_ARCHIVOS = /(^|\/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|composer\.lock|poetry\.lock|cargo\.lock|\.env[^/]*|\.DS_Store)$|\.min\.(js|css)$|\.map$/i;
@@ -101,7 +101,7 @@ export function mapa(raiz) {
     puestas++;
   }
   if (puestas < lista.length) cuerpo += `(y ${lista.length - puestas} carpetas más)\n`;
-  return `Mapa del proyecto (plugin Chuleta, ${cuantos(rutas.length)}; el número junto a un archivo es cuántas líneas tiene):\n${cuerpo}` +
+  return `Mapa del proyecto (plugin Token Architect, ${cuantos(rutas.length)}; el número junto a un archivo es cuántas líneas tiene):\n${cuerpo}` +
     'Usa este mapa para ir directo al archivo que toca, sin listar ni leer el resto. En los archivos grandes, lee solo el trozo necesario con offset y limit.';
 }
 
@@ -165,7 +165,7 @@ export function aviso(texto, ruta, visible) {
       filas.push(`${i + 1}-${Math.min(i + paso, lineas.length)}  ${muestra.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, 80)}`);
     }
   }
-  return `Chuleta: ${nombre(visible)} tiene ${num(lineas.length)} líneas (unos ${num(tokens(texto.length))} tokens). Este es su índice, en líneas:\n` +
+  return `Token Architect: ${nombre(visible)} tiene ${num(lineas.length)} líneas (unos ${num(tokens(texto.length))} tokens). Este es su índice, en líneas:\n` +
     filas.join('\n') +
     '\nLee solo la parte que necesitas con offset (línea inicial) y limit (número de líneas). Si de verdad lo necesitas entero, repite la misma lectura y pasará.';
 }
@@ -239,7 +239,7 @@ function ahorro() {
   archivos.sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs);
   const pinta = (titulo, r) => console.log(
     `${titulo}\n  Archivos grandes frenados: ${num(r.frenos)} (${num(r.enteros)} se leyeron enteros después)\n` +
-    `  Tokens que no se leyeron: ${num(r.evitado)}\n  Tokens que gastó Chuleta: ${num(r.gastado)}\n  Balance: ${r.neto >= 0 ? '+' : ''}${num(r.neto)} tokens\n`);
+    `  Tokens que no se leyeron: ${num(r.evitado)}\n  Tokens que gastó el plugin: ${num(r.gastado)}\n  Balance: ${r.neto >= 0 ? '+' : ''}${num(r.neto)} tokens\n`);
   pinta('Última sesión con actividad', cuenta(eventos(archivos[0])));
   const total = { frenos: 0, enteros: 0, evitado: 0, gastado: 0, neto: 0 };
   for (const a of archivos) for (const [k, v] of Object.entries(cuenta(eventos(a)))) total[k] += v;
@@ -273,6 +273,6 @@ else if (orden === 'inicio' || orden === 'leer') {
     const e = JSON.parse(readFileSync(0, 'utf8'));
     (orden === 'inicio' ? inicio : leer)(e);
   } catch (err) {
-    if (process.env.CHULETA_DEBUG) console.error(err);
+    if (process.env.TOKEN_ARCHITECT_DEBUG) console.error(err);
   }
 }

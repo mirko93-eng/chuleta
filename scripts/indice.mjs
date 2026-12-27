@@ -1,4 +1,4 @@
-// Chuleta · Mirko Patrizi (@mirko.ia) · MIT
+// Token Architect · Mirko Patrizi (@mirko.ia) · MIT
 // Saca el índice de un archivo: qué partes tiene y entre qué líneas está cada una.
 import { extname, basename } from 'node:path';
 
