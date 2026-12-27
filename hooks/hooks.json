@@ -1,0 +1,30 @@
+{
+  "description": "Mapa del proyecto al empezar e índice en los archivos grandes",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/chuleta.mjs", "inicio"],
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/chuleta.mjs", "leer"],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

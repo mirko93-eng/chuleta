@@ -1,0 +1,14 @@
+{
+  "name": "chuleta",
+  "displayName": "Chuleta",
+  "version": "1.0.0",
+  "description": "Claude deja de releer tu proyecto entero: le da un mapa al empezar y, en los archivos grandes, un índice para que lea solo el trozo que necesita.",
+  "author": {
+    "name": "Mirko Patrizi (@mirko.ia)",
+    "url": "https://github.com/mirko93-eng"
+  },
+  "homepage": "https://github.com/mirko93-eng/chuleta",
+  "repository": "https://github.com/mirko93-eng/chuleta",
+  "license": "MIT",
+  "keywords": ["tokens", "ahorro", "contexto", "español"]
+}
